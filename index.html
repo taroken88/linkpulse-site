@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkPulse Page Auditor — Local Chrome Link Inspector, Pricing &amp; Privacy Policy</title>
+  <meta name="description" content="Zero-telemetry broken-link, 404/410 &amp; redirect auditor in Chrome Side Panel, paired with LinkPulse Audit for WordPress. Pro Annual ($149/yr via Polar) &amp; Founding Agency Bundle ($199/yr).">
+  <meta property="og:url" content="https://taroken88.github.io/linkpulse-site/">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent-bg: #f0fdfa;
+      --accent-border: #99f6e4;
+      --badge-bg: #ccfbf1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--primary-dark);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      max-width: 760px;
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-featured {
+      border: 2px solid var(--primary);
+      background: var(--accent-bg);
+    }
+
+    .tier-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .card-featured .tier-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 6px 0 4px;
+    }
+
+    .price span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .price-strike {
+      text-decoration: line-through;
+      color: #64748b;
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .feature-list {
+      margin: 14px 0 20px;
+      padding-left: 18px;
+      flex: 1;
+    }
+
+    .feature-list li {
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+
+    .companion-box {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .mini-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .legal-card h2 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .legal-card h3 {
+      margin: 20px 0 6px;
+      font-size: 16px;
+    }
+
+    .legal-card p,
+    .legal-card li {
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="https://taroken88.github.io/linkpulse-site/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <polyline points="3,13 8,13 11,7 14,17 17,11 21,11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>LinkPulse</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#pricing">Pricing (Polar.sh)</a>
+        <a href="#wordpress-companion">WordPress Companion</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#refunds">14-Day Refund Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="hero">
+      <span class="eyebrow">Manifest V3 Chrome Side Panel + WordPress Agency Suite</span>
+      <h1>Instant Zero-Telemetry Broken-Link &amp; Redirect Auditing for B2B Agencies</h1>
+      <p class="lead">
+        Inspect internal links, <code>404</code> / <code>410</code> rot, and <code>3xx</code> redirect chains directly inside Chrome's Side Panel with zero broad host permissions—and pair with <strong>LinkPulse Audit for WordPress</strong> for scheduled server-side external link monitoring.
+      </p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">View Pro ($149/yr) &amp; Founding Agency ($199/yr) Plans</a>
+        <a href="#wordpress-companion" class="btn btn-secondary">Explore WordPress Companion</a>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Transparent Annual Pricing (Powered by Polar.sh)</h2>
+      <p class="section-sub">
+        Checkout, global VAT/GST compliance, tax invoicing, and instant license key delivery are handled by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), backed by a 14-day money-back guarantee.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="tier-badge">Free Forever</span>
+          <h3>Chrome Side Panel Free</h3>
+          <div class="price">$0 <span>/ forever</span></div>
+          <p class="section-sub">No account, no trial timer, and zero telemetry.</p>
+          <ul class="feature-list">
+            <li>Audit up to <strong>100 unique links per page</strong> on demand</li>
+            <li>Bounded 4-worker async <code>HEAD</code> → <code>GET</code> engine (5s timeout)</li>
+            <li>Real-time 404/410, 3xx redirect target, and CORS/5xx status filters</li>
+            <li>Paste staging HTML snippets or URL lists directly</li>
+            <li>Strict minimal permissions: <code>activeTab</code>, <code>sidePanel</code>, <code>storage</code></li>
+          </ul>
+          <a href="#overview" class="btn btn-secondary">Included in Extension</a>
+        </article>
+
+        <article class="card">
+          <span class="tier-badge">Chrome Pro · Polar.sh</span>
+          <h3>Pro Annual</h3>
+          <div class="price">$149 <span>/ year</span></div>
+          <p class="section-sub">For technical SEO consultants, QA engineers, and web maintainers.</p>
+          <ul class="feature-list">
+            <li><strong>Unlimited URLs per page</strong> (no 100-link cap)</li>
+            <li><strong>XML Sitemap (<code>&lt;loc&gt;</code>)</strong> batch link auditing</li>
+            <li><strong>1-Click Client-Ready CSV &amp; Structured JSON Exports</strong> (hardened against spreadsheet formula injection)</li>
+            <li>Instant license key email from Polar + 1-click Side Panel activation (<code>api.polar.sh</code>)</li>
+            <li>24-hour local verification cache + 7-day offline travel grace</li>
+          </ul>
+          <a href="https://polar.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Purchase Pro Annual ($149/yr via Polar)</a>
+        </article>
+
+        <article class="card card-featured">
+          <span class="tier-badge">First 30 Agencies · Save $100/yr</span>
+          <h3>Founding Agency Annual</h3>
+          <div class="price"><span class="price-strike">$299</span>$199 <span>/ year</span></div>
+          <p class="section-sub">Complete WordPress Plugin + Chrome Pro Bundle (reg. $299/yr).</p>
+          <ul class="feature-list">
+            <li><strong>Includes LinkPulse Page Auditor Chrome Pro</strong> ($149/yr value)</li>
+            <li><strong>LinkPulse Audit for WordPress Agency</strong> (up to <strong>25 client sites</strong>)</li>
+            <li><strong>Full server-side external &amp; internal HTTP auditing</strong> via WP-Cron (zero browser CORS restrictions &amp; zero storefront slowdown)</li>
+            <li>Unlimited CSV, JSON &amp; <strong>White-Label Client HTML Audit Reports</strong></li>
+            <li>Slack / Webhook alerts + 1-click Broken Link Checker migration</li>
+          </ul>
+          <a href="https://polar.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Claim Founding Agency Bundle ($199/yr)</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="wordpress-companion">
+      <div class="companion-box">
+        <span class="eyebrow">Companion WordPress Plugin</span>
+        <h2 class="section-title">LinkPulse Audit for WordPress — Server-Side Site-Wide Monitoring</h2>
+        <p class="section-sub">
+          Why agencies pair our Chrome Side Panel extension with our WordPress plugin for complete coverage without sacrificing browser security:
+        </p>
+
+        <div class="split-grid">
+          <div class="mini-panel">
+            <h3>1. Browser Side Panel (Zero Host Permissions)</h3>
+            <p>
+              <strong>LinkPulse Page Auditor</strong> intentionally avoids invasive <code>&lt;all_urls&gt;</code> permissions so client browsing stays 100% private. Same-origin links and CORS-enabled external links resolve full HTTP codes locally, while third-party sites without CORS headers report transparently as <code>CORS Restricted</code>.
+            </p>
+          </div>
+          <div class="mini-panel">
+            <h3>2. WordPress Companion (Full Server-Side Crawling)</h3>
+            <p>
+              <strong>LinkPulse Audit for WordPress</strong> runs bounded background WP-Cron audits directly from your WordPress server—verifying every internal and external URL across all published posts with zero browser CORS limits, zero WooCommerce storefront overhead, and 1-click migration from legacy Broken Link Checker.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top: 20px;">
+          <a href="#pricing" class="btn btn-primary">Get WP + Chrome Founding Agency Bundle ($199/yr)</a>
+          <a href="https://github.com/taroken88/linkpulse-site/issues" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Contact Support &amp; Companion Access →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="legal-card">
+        <h2>Privacy Policy — LinkPulse Page Auditor</h2>
+        <p><strong>Effective Date:</strong> December 19, 2026 · <strong>Canonical URL:</strong> <a href="https://taroken88.github.io/linkpulse-site/#privacy">https://taroken88.github.io/linkpulse-site/#privacy</a></p>
+        <p>
+          LinkPulse Page Auditor ("the Extension") is built with strict local-first privacy for B2B web agencies, technical SEO teams, developers, and site administrators.
+        </p>
+
+        <h3>1. Zero Collection of Browsing History or Audited URLs</h3>
+        <ul>
+          <li>All DOM link extraction and HTTP status checks (<code>HEAD</code> and fallback <code>GET</code> requests) execute directly inside your local Chrome browser only when you explicitly trigger a scan on the active tab or pasted content.</li>
+          <li>We do <strong>not</strong> collect, log, transmit, store, or sell your browsing history, webpage content, cookies, session tokens, or audited URL lists on any external server.</li>
+          <li>The Extension declares zero <code>&lt;all_urls&gt;</code> host permissions, injects zero persistent content scripts, executes zero remote code, and embeds zero third-party analytics or telemetry SDKs.</li>
+        </ul>
+
+        <h3>2. Local Device Storage (<code>chrome.storage.local</code>)</h3>
+        <ul>
+          <li>The Extension uses <code>chrome.storage.local</code> solely on your device to store your optional Pro / Agency Annual license activation status (with a 24-hour verification cache and 7-day offline grace window) so you do not need to re-enter your key on every session.</li>
+        </ul>
+
+        <h3>3. Optional Pro License Verification &amp; Payments (Polar.sh Merchant of Record)</h3>
+        <ul>
+          <li>Free tier features run indefinitely without registration or network requests to LinkPulse or payment servers.</li>
+          <li>If you purchase an optional Pro Annual ($149/yr) or Founding Agency Annual ($199/yr, regular $299/yr) plan, checkout, billing, and global tax compliance are processed directly by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), subject to Polar's Buyer Terms and Privacy Policy.</li>
+          <li>When you click <strong>Activate</strong> or <strong>Verify &amp; Save License</strong>, the Extension sends only your license key string and our Polar organization identifier over HTTPS to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. Zero visited URLs, domains, or link audit results are ever included in license validation requests.</li>
+        </ul>
+
+        <h3>4. Chrome Web Store User Data Policy &amp; Limited Use Compliance</h3>
+        <ul>
+          <li>The use of information accessed within Chrome adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements. We never transfer user data to data brokers, advertising networks, creditworthiness evaluators, or AI/ML training pipelines.</li>
+        </ul>
+
+        <h3>5. Contact &amp; Data Inquiries</h3>
+        <p>
+          For privacy questions, license support, or refund requests, open an inquiry on our public support tracker at <a href="https://github.com/taroken88/linkpulse-site/issues" target="_blank" rel="noopener noreferrer">github.com/taroken88/linkpulse-site/issues</a>.
+        </p>
+      </div>
+
+      <div id="terms" class="legal-card">
+        <h2>Terms of Use</h2>
+        <p><strong>Effective Date:</strong> December 19, 2026</p>
+        <ul>
+          <li><strong>License Grant:</strong> The Free tier is licensed for perpetual local browser use at no charge. A valid Pro Annual ($149/yr) license grants commercial single-seat access to unlimited link/sitemap scanning and CSV/JSON client exports. A valid Founding Agency Annual ($199/yr first 30 agencies, regular $299/yr) bundle grants commercial agency use across up to 25 WordPress sites plus Chrome Pro access.</li>
+          <li><strong>Merchant of Record:</strong> Paid Chrome Pro and Agency bundle orders are fulfilled by <strong>Polar</strong> (<code>polar.sh</code>) or <strong>Freemius</strong> (for standalone WordPress plugin checkout) acting as Merchant of Record.</li>
+          <li><strong>Acceptable Use:</strong> You agree to audit only web properties you own, manage, or are authorized to inspect. The Extension enforces a hard concurrency ceiling of 4 requests with a 5-second timeout to respect target servers.</li>
+          <li><strong>Disclaimer:</strong> The software is provided "as is" without warranties of uninterrupted availability. Maximum aggregate liability shall not exceed the subscription fees paid by you in the preceding twelve (12) months.</li>
+        </ul>
+      </div>
+
+      <div id="refunds" class="legal-card">
+        <h2>14-Day Refund Policy</h2>
+        <p>
+          Every initial annual purchase of <strong>LinkPulse Pro Annual ($149/yr)</strong> or <strong>Founding Agency Annual ($199/yr / $299/yr)</strong> is covered by a straightforward <strong>14-Day Money-Back Guarantee</strong>.
+        </p>
+        <ul>
+          <li>If LinkPulse does not fit your agency workflow within 14 calendar days of your initial purchase, request a full 100% refund via your Polar receipt / Customer Portal or via <a href="https://github.com/taroken88/linkpulse-site/issues" target="_blank" rel="noopener noreferrer">GitHub Support</a>—no hoops required.</li>
+          <li>You may cancel annual renewal at any time from Polar's Customer Portal; your license remains active through the end of the paid billing period, and the Free tier (100 links/page) remains usable forever.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>LinkPulse Page Auditor</strong> · Zero-Telemetry Manifest V3 Chrome Extension &amp; WordPress Agency Suite ·
+      <a href="#pricing">Pricing</a> ·
+      <a href="#wordpress-companion">WordPress Companion</a> ·
+      <a href="#privacy">Privacy Policy</a> ·
+      <a href="#terms">Terms</a> ·
+      <a href="#refunds">14-Day Refund Policy</a>
+    </div>
+  </footer>
+</body>
+</html>
