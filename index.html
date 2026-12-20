@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LinkPulse Page Auditor — Local Chrome Link Inspector, Pricing &amp; Privacy Policy</title>
-  <meta name="description" content="Zero-telemetry broken-link, 404/410 &amp; redirect auditor in Chrome Side Panel, paired with LinkPulse Audit for WordPress. Pro ($149/yr, 3 sites + Chrome), Founding Agency ($199/yr, first 10 spots or until 2027-02-28), and Regular Agency ($299/yr) via Polar single-MoR.">
+  <title>LinkPulse Page Auditor v1.1 — Deterministic Pre-Publish QA Harness, Pricing &amp; Privacy Policy</title>
+  <meta name="description" content="v1.1 Deterministic Pre-Publish QA Harness ($0 runtime LLM cost, zero server upload) &amp; broken-link auditor for Chrome Side Panel + WordPress. Soft-404, AI placeholder, ASP Rule 4, banned-phrase linter &amp; printable QA certificates. Pro ($149/yr), Founding Agency ($199/yr, first 10 spots or until 2027-02-28), Regular Agency ($299/yr) via Polar single-MoR.">
   <meta property="og:url" content="https://taroken88.github.io/linkpulse-site/">
   <style>
     :root {
@@ -279,6 +279,38 @@
       font-size: 13.5px;
     }
 
+    .qa-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+
+    .qa-pill {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .disclaimer-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-size: 13.5px;
+    }
+
+    .disclaimer-box strong {
+      color: #451a03;
+    }
+
     .companion-box {
       background: var(--surface);
       border: 1px solid var(--accent-border);
@@ -357,6 +389,7 @@
         <span>LinkPulse</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#prepublish-qa">v1.1 Pre-Publish QA</a>
         <a href="#pricing">Pricing (Polar.sh)</a>
         <a href="#wordpress-companion">WordPress Companion</a>
         <a href="#privacy">Privacy Policy</a>
@@ -368,14 +401,69 @@
 
   <main class="container">
     <section id="overview" class="hero">
-      <span class="eyebrow">Manifest V3 Chrome Side Panel + WordPress Agency Suite</span>
-      <h1>Instant Zero-Telemetry Broken-Link &amp; Redirect Auditing for B2B Agencies</h1>
+      <span class="eyebrow">v1.1 Deterministic Pre-Publish QA Harness · Chrome Side Panel + WordPress Suite</span>
+      <h1>Zero-Telemetry Link Auditing &amp; Deterministic Pre-Publish QA for B2B Agencies</h1>
       <p class="lead">
-        Inspect internal links, <code>404</code> / <code>410</code> rot, and <code>3xx</code> redirect chains directly inside Chrome's Side Panel with zero broad host permissions—and pair with <strong>LinkPulse Audit for WordPress</strong> using one unified Polar license key across Chrome and WordPress.
+        Inspect <code>404</code> / <code>410</code> rot, <code>3xx</code> redirects, soft-404 ended LPs, leaked AI placeholders, disclosure placement, and custom banned-phrase rules locally with <strong>$0 runtime LLM API cost</strong> and <strong>zero server uploads</strong>—activated across Chrome and WordPress with one Polar single-MoR license key.
       </p>
       <div class="cta-row">
         <a href="#pricing" class="btn btn-primary">View Pro ($149/yr) &amp; Founding Agency ($199/yr) Plans</a>
-        <a href="#wordpress-companion" class="btn btn-secondary">Explore WordPress Companion</a>
+        <a href="#prepublish-qa" class="btn btn-secondary">Explore v1.1 Pre-Publish QA Harness</a>
+        <a href="#wordpress-companion" class="btn btn-secondary">WordPress Companion</a>
+      </div>
+    </section>
+
+    <section id="prepublish-qa">
+      <span class="eyebrow">New in v1.1 · $0 Runtime LLM API Cost · Zero Server Upload</span>
+      <h2 class="section-title">v1.1 Deterministic Pre-Publish QA Harness</h2>
+      <p class="section-sub">
+        Run fast, repeatable, <strong>100% deterministic</strong> pre-publish quality checks directly inside Chrome or your WordPress admin before publishing—with <strong>$0 runtime LLM API cost</strong>, <strong>zero external server uploads</strong>, and zero hallucinated verdicts.
+      </p>
+
+      <div class="qa-pill-row" aria-label="v1.1 Pre-Publish QA Guarantees">
+        <span class="qa-pill">$0 Runtime LLM Cost</span>
+        <span class="qa-pill">Zero Server Upload</span>
+        <span class="qa-pill">100% Deterministic Rules</span>
+        <span class="qa-pill">ASP Rule 4 Safe</span>
+        <span class="qa-pill">ReDoS-Guarded Linter</span>
+        <span class="qa-pill">1-Click Printable QA Pass Certificate</span>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="tier-badge">100% Deterministic Checks</span>
+          <h3>Pre-Publish Content &amp; Link Integrity</h3>
+          <ul class="feature-list">
+            <li><strong>Soft-404 &amp; Ended LP Detection:</strong> Flags HTTP 200 landing pages displaying ended-campaign, sold-out, or unavailable offer patterns before live traffic hits dead pages.</li>
+            <li><strong>AI Placeholder Sweep:</strong> Catches unfinished draft tokens such as <code>{{...}}</code> and <code>[TODO]</code> before publication.</li>
+            <li><strong>ASP Rule 4 &amp; Disclosure Checks:</strong> Enforces strict ASP Rule 4 crawl exclusion (never crawls or clicks ASP tracking URLs), verifies <code>rel="sponsored"</code> attributes, and checks first-500-char PR/FTC disclosure placement.</li>
+            <li><strong>Markup &amp; Citation Hygiene:</strong> Detects leaked raw Markdown, broken JSON-LD structured data, and quote ratios exceeding <code>&gt;30%</code>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tier-badge">Custom Editorial Linter</span>
+          <h3>Custom Banned-Phrase Dictionary Linter</h3>
+          <ul class="feature-list">
+            <li><strong>CSV &amp; JSON Import:</strong> Load your agency stylebook, client terminology lists, or internal review dictionaries directly in Chrome or WordPress.</li>
+            <li><strong>Literal-Default + ReDoS-Guarded Regex:</strong> Matches exact literal strings by default for predictable performance, with optional regular expressions protected by ReDoS safety guards.</li>
+            <li><strong>100% Local Execution:</strong> Dictionaries and scanned draft text stay strictly on your local browser or self-hosted WordPress instance with zero server uploads and $0 LLM API usage.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tier-badge">Client-Ready Sign-Off</span>
+          <h3>1-Click Local Printable QA Audit Pass Certificate</h3>
+          <ul class="feature-list">
+            <li><strong>Instant Local Proof of QA:</strong> Generate a clean, printable local QA Audit Pass Certificate summarizing every deterministic check run prior to publish.</li>
+            <li><strong>Free Tier Included:</strong> Full 1-click local printable QA Audit Pass Certificate with a subtle <code>Audited by LinkPulse</code> footer watermark.</li>
+            <li><strong>Pro &amp; Agency Tiers:</strong> Unlock <strong>full white-label QA certificates</strong> (no watermark) alongside formula-injection-hardened <strong>CSV &amp; JSON exports</strong>.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="disclaimer-box" role="note" aria-label="Editorial Linter Legal Disclaimer">
+        <strong>Important Disclaimer — Not Legal or Yakujiho Compliance Advice:</strong> LinkPulse's deterministic pre-publish QA checks and Custom Banned-Phrase Dictionary linter are internal editorial hygiene tools only. They do <strong>not</strong> constitute legal advice, regulatory counsel, or Japanese Pharmaceutical and Medical Device Act (Yakujiho / 薬機法) compliance certification, and LinkPulse never promises or guarantees Yakujiho or legal compliance. Always obtain review from qualified legal counsel for regulated advertising or statutory compliance.
       </div>
     </section>
 
@@ -393,12 +481,12 @@
           <span class="tier-badge">Free Forever</span>
           <h3>Chrome Side Panel Free</h3>
           <div class="price">$0 <span>/ forever</span></div>
-          <p class="section-sub">No account, no trial timer, and zero telemetry.</p>
+          <p class="section-sub">No account, $0 LLM cost, zero server upload, and zero telemetry.</p>
           <ul class="feature-list">
-            <li>Audit up to <strong>100 unique links per page</strong> on demand</li>
-            <li>Bounded 4-worker async <code>HEAD</code> → <code>GET</code> engine (5s timeout)</li>
-            <li>Real-time 404/410, 3xx redirect target, and CORS/5xx status filters</li>
-            <li>Paste staging HTML snippets or URL lists directly</li>
+            <li>Audit up to <strong>100 unique links per page</strong> (4-worker <code>HEAD</code> → <code>GET</code> engine, 5s timeout)</li>
+            <li><strong>v1.1 Deterministic Pre-Publish QA Harness:</strong> Soft-404/ended LP, <code>{{...}}</code>/<code>[TODO]</code> placeholders, ASP Rule 4 exclusion + <code>rel="sponsored"</code> + first-500-char PR/FTC disclosure, raw Markdown / broken JSON-LD / quote ratio <code>&gt;30%</code></li>
+            <li>Local <strong>Custom Banned-Phrase Dictionary linter</strong> (literal-default + ReDoS-guarded regex; not legal/Yakujiho advice)</li>
+            <li><strong>1-Click Local Printable QA Audit Pass Certificate</strong> (with subtle <code>Audited by LinkPulse</code> footer watermark)</li>
             <li>Strict minimal permissions: <code>activeTab</code>, <code>sidePanel</code>, <code>storage</code></li>
           </ul>
           <a href="#overview" class="btn btn-secondary">Included in Extension</a>
@@ -411,9 +499,9 @@
           <p class="section-sub">3 WordPress sites + Chrome Extension on one Polar license key.</p>
           <ul class="feature-list">
             <li><strong>LinkPulse Audit for WordPress</strong> (up to <strong>3 sites</strong>) + <strong>LinkPulse Page Auditor</strong> Chrome Pro</li>
-            <li><strong>Unlimited URLs per page</strong> &amp; <strong>XML Sitemap (<code>&lt;loc&gt;</code>)</strong> batch link auditing</li>
-            <li><strong>1-Click Client-Ready CSV &amp; Structured JSON Exports</strong> (formula-injection hardened)</li>
-            <li>Scheduled server-side WP-Cron auditing (zero browser CORS limits)</li>
+            <li><strong>Unlimited URLs per page</strong>, <strong>XML Sitemap (<code>&lt;loc&gt;</code>)</strong> batch auditing &amp; scheduled WP-Cron scans</li>
+            <li>Full <strong>v1.1 Deterministic Pre-Publish QA Harness</strong> + <strong>CSV/JSON Custom Banned-Phrase Dictionary import</strong> (literal-default + ReDoS-guarded regex)</li>
+            <li><strong>Full White-Label Printable QA Audit Pass Certificates</strong> (watermark-free) + <strong>CSV &amp; JSON Exports</strong></li>
             <li>One Polar single-MoR license key (<code>api.polar.sh</code>) with 24h local cache + 7-day offline grace</li>
           </ul>
           <a href="#pricing" class="btn btn-primary" data-polar-plan="pro">Purchase Pro ($149/yr via Polar)</a>
@@ -426,9 +514,9 @@
           <p class="section-sub">First 10 spots or until 2027-02-28 (then Regular Agency $299/yr).</p>
           <ul class="feature-list">
             <li><strong>LinkPulse Audit for WordPress</strong> (up to <strong>25 sites</strong>) + <strong>LinkPulse Page Auditor</strong> Chrome Pro</li>
-            <li><strong>Full White-Label</strong> client HTML audit reports + unlimited CSV/JSON exports</li>
-            <li><strong>Full server-side external &amp; internal HTTP auditing</strong> via WP-Cron (zero CORS restrictions &amp; zero storefront slowdown)</li>
-            <li>Slack / Webhook alerts + 1-click Broken Link Checker migration</li>
+            <li>Full <strong>v1.1 Deterministic Pre-Publish QA Harness</strong> + <strong>CSV/JSON Custom Banned-Phrase Dictionary import</strong> across 25 sites</li>
+            <li><strong>Full White-Label Printable QA Audit Pass Certificates</strong> &amp; client HTML reports + unlimited <strong>CSV/JSON Exports</strong></li>
+            <li>Full server-side WP-Cron HTTP auditing (zero CORS limits, ASP Rule 4 safe), Slack/Webhook alerts &amp; BLC migration</li>
             <li>One Polar single-MoR license key across Chrome &amp; WordPress · Save $100/yr vs. Regular Agency</li>
           </ul>
           <a href="#pricing" class="btn btn-primary" data-polar-plan="foundingAgency">Claim Founding Agency ($199/yr)</a>
@@ -441,9 +529,9 @@
           <p class="section-sub">Standard 25-site Agency rate after the first 10 Founding spots or after 2027-02-28.</p>
           <ul class="feature-list">
             <li><strong>LinkPulse Audit for WordPress</strong> (up to <strong>25 sites</strong>) + <strong>LinkPulse Page Auditor</strong> Chrome Pro</li>
-            <li><strong>Full White-Label</strong> client HTML audit reports + unlimited CSV/JSON exports</li>
-            <li><strong>Full server-side external &amp; internal HTTP auditing</strong> via WP-Cron (zero CORS restrictions &amp; zero storefront slowdown)</li>
-            <li>Slack / Webhook alerts + 1-click Broken Link Checker migration</li>
+            <li>Full <strong>v1.1 Deterministic Pre-Publish QA Harness</strong> + <strong>CSV/JSON Custom Banned-Phrase Dictionary import</strong> across 25 sites</li>
+            <li><strong>Full White-Label Printable QA Audit Pass Certificates</strong> &amp; client HTML reports + unlimited <strong>CSV/JSON Exports</strong></li>
+            <li>Full server-side WP-Cron HTTP auditing (zero CORS limits, ASP Rule 4 safe), Slack/Webhook alerts &amp; BLC migration</li>
             <li>One Polar single-MoR license key across Chrome &amp; WordPress (<code>api.polar.sh</code>)</li>
           </ul>
           <a href="#pricing" class="btn btn-secondary" data-polar-plan="agency">Purchase Regular Agency ($299/yr)</a>
@@ -457,20 +545,20 @@
         <span class="eyebrow">Unified Chrome + WordPress Suite</span>
         <h2 class="section-title">LinkPulse Audit for WordPress — Server-Side Site-Wide Monitoring</h2>
         <p class="section-sub">
-          Activate both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>) with the same Polar single-MoR license key—combining zero-host-permission browser QA with full server-side monitoring:
+          Activate both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>) with the same Polar single-MoR license key—combining zero-host-permission browser pre-publish QA with full server-side monitoring:
         </p>
 
         <div class="split-grid">
           <div class="mini-panel">
             <h3>1. Browser Side Panel (Zero Host Permissions)</h3>
             <p>
-              <strong>LinkPulse Page Auditor</strong> intentionally avoids invasive <code>&lt;all_urls&gt;</code> permissions so client browsing stays 100% private. Same-origin links and CORS-enabled external links resolve full HTTP codes locally, while third-party sites without CORS headers report transparently as <code>CORS Restricted</code>.
+              <strong>LinkPulse Page Auditor</strong> runs link checks, v1.1 deterministic pre-publish QA checks, custom banned-phrase linting, and printable QA Audit Pass Certificates 100% locally with zero <code>&lt;all_urls&gt;</code> host permissions, zero server uploads, and $0 LLM API cost. Same-origin and CORS-enabled links resolve full HTTP status locally while third-party sites without CORS headers report transparently as <code>CORS Restricted</code>.
             </p>
           </div>
           <div class="mini-panel">
             <h3>2. WordPress Companion (Full Server-Side Crawling)</h3>
             <p>
-              <strong>LinkPulse Audit for WordPress</strong> runs bounded background WP-Cron audits directly from your WordPress server—verifying every internal and external URL across all published posts (up to 3 sites on Pro, up to 25 sites on Agency) with zero browser CORS limits, zero WooCommerce storefront overhead, and 1-click migration from legacy Broken Link Checker.
+              <strong>LinkPulse Audit for WordPress</strong> runs bounded background WP-Cron audits and pre-publish QA checks directly from your WordPress server—verifying internal and external URLs across published posts (up to 3 sites on Pro, up to 25 sites on Agency) with ASP Rule 4 crawl exclusion, zero browser CORS limits, zero WooCommerce storefront overhead, and 1-click migration from legacy Broken Link Checker.
             </p>
           </div>
         </div>
@@ -490,23 +578,23 @@
           LinkPulse Page Auditor ("the Extension") is built with strict local-first privacy for B2B web agencies, technical SEO teams, developers, and site administrators.
         </p>
 
-        <h3>1. Zero Collection of Browsing History or Audited URLs</h3>
+        <h3>1. Zero Collection of Browsing History, Draft Copy, or Audited URLs</h3>
         <ul>
-          <li>All DOM link extraction and HTTP status checks (<code>HEAD</code> and fallback <code>GET</code> requests) execute directly inside your local Chrome browser only when you explicitly trigger a scan on the active tab or pasted content.</li>
-          <li>We do <strong>not</strong> collect, log, transmit, store, or sell your browsing history, webpage content, cookies, session tokens, or audited URL lists on any external server.</li>
+          <li>All DOM link extraction, HTTP status checks (<code>HEAD</code> and fallback <code>GET</code> requests), v1.1 deterministic pre-publish QA checks, custom banned-phrase dictionary linting, and local printable QA Audit Pass Certificate generation execute directly inside your local Chrome browser only when you explicitly trigger a scan on the active tab or pasted content.</li>
+          <li>The Extension makes <strong>zero runtime LLM API calls</strong> and performs <strong>zero server uploads</strong>. We do <strong>not</strong> collect, log, transmit, store, or sell your browsing history, webpage content, custom dictionaries, cookies, session tokens, or audited URL lists on any external server.</li>
           <li>The Extension declares zero <code>&lt;all_urls&gt;</code> host permissions, injects zero persistent content scripts, executes zero remote code, and embeds zero third-party analytics or telemetry SDKs.</li>
         </ul>
 
         <h3>2. Local Device Storage (<code>chrome.storage.local</code>)</h3>
         <ul>
-          <li>The Extension uses <code>chrome.storage.local</code> solely on your device to store your optional Pro / Agency Annual license activation status (with a 24-hour verification cache and 7-day offline grace window) so you do not need to re-enter your key on every session.</li>
+          <li>The Extension uses <code>chrome.storage.local</code> solely on your device to store your optional Pro / Agency Annual license activation status (with a 24-hour verification cache and 7-day offline grace window) and any optional local Custom Banned-Phrase Dictionary lists you import via CSV or JSON.</li>
         </ul>
 
         <h3>3. Optional Paid License Verification &amp; Payments (Polar Single-MoR)</h3>
         <ul>
           <li>Free tier features run indefinitely without registration or network requests to LinkPulse or payment servers.</li>
           <li>If you purchase an optional Pro Annual ($149/yr, 3 WordPress sites + Chrome), Founding Agency Annual ($199/yr — First 10 spots or until 2027-02-28, then Regular Agency $299/yr), or Regular Agency Annual ($299/yr, 25 WordPress sites + Chrome + White-label) plan, checkout, billing, and global tax compliance are processed solely by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), subject to Polar's Buyer Terms and Privacy Policy.</li>
-          <li>One Polar license key activates across both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>). When you click <strong>Activate</strong> or <strong>Verify &amp; Save License</strong>, only your license key string and our public Polar organization identifier are sent over HTTPS to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. Zero visited URLs, domains, or link audit results are ever included in license validation requests.</li>
+          <li>One Polar license key activates across both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>). When you click <strong>Activate</strong> or <strong>Verify &amp; Save License</strong>, only your license key string and our public Polar organization identifier are sent over HTTPS to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. Zero visited URLs, domains, draft text, custom dictionaries, or audit results are ever included in license validation requests.</li>
         </ul>
 
         <h3>4. Chrome Web Store User Data Policy &amp; Limited Use Compliance</h3>
@@ -524,9 +612,10 @@
         <h2>Terms of Use</h2>
         <p><strong>Effective Date:</strong> December 20, 2026</p>
         <ul>
-          <li><strong>License Grant:</strong> The Free tier is licensed for perpetual local browser use at no charge. A valid Pro Annual ($149/yr) license grants commercial use across up to 3 WordPress sites (<strong>LinkPulse Audit</strong>) plus the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) with unlimited link/sitemap scanning and CSV/JSON client exports. A valid Founding Agency Annual ($199/yr — First 10 spots or until 2027-02-28, then Regular Agency $299/yr) or Regular Agency Annual ($299/yr) license grants commercial agency use across up to 25 WordPress sites (<strong>LinkPulse Audit</strong>), Chrome Pro (<strong>LinkPulse Page Auditor</strong>), and white-label reporting.</li>
+          <li><strong>License Grant:</strong> The Free tier is licensed for perpetual local browser use at no charge, including deterministic pre-publish QA checks and printable QA Audit Pass Certificates carrying a subtle <code>Audited by LinkPulse</code> footer watermark. A valid Pro Annual ($149/yr) license grants commercial use across up to 3 WordPress sites (<strong>LinkPulse Audit</strong>) plus the Chrome Extension (<strong>LinkPulse Page Auditor</strong>), including unlimited link/sitemap scanning, CSV/JSON banned-phrase dictionary import, white-label printable QA certificates, and CSV/JSON exports. A valid Founding Agency Annual ($199/yr — First 10 spots or until 2027-02-28, then Regular Agency $299/yr) or Regular Agency Annual ($299/yr) license grants commercial agency use across up to 25 WordPress sites (<strong>LinkPulse Audit</strong>), Chrome Pro (<strong>LinkPulse Page Auditor</strong>), and full white-label reporting and certificates.</li>
           <li><strong>Single Merchant of Record:</strong> All paid Pro, Founding Agency, and Regular Agency orders are fulfilled solely by <strong>Polar</strong> (<code>polar.sh</code>) acting as single Merchant of Record, issuing one license key that activates both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>) via Polar single-MoR validation.</li>
-          <li><strong>Acceptable Use:</strong> You agree to audit only web properties you own, manage, or are authorized to inspect. The Extension enforces a hard concurrency ceiling of 4 requests with a 5-second timeout to respect target servers.</li>
+          <li><strong>Acceptable Use:</strong> You agree to audit only web properties you own, manage, or are authorized to inspect. The Extension enforces a hard concurrency ceiling of 4 requests with a 5-second timeout and ASP Rule 4 crawl exclusions to respect target servers and affiliate program terms.</li>
+          <li><strong>No Legal or Yakujiho Compliance Advice:</strong> The v1.1 Deterministic Pre-Publish QA Harness, disclosure placement checks, and Custom Banned-Phrase Dictionary linter are deterministic editorial assistance tools only. They do <strong>not</strong> provide legal advice or Japanese Pharmaceutical and Medical Device Act (Yakujiho / 薬機法) compliance certification, and no guarantee of legal or Yakujiho compliance is offered or implied.</li>
           <li><strong>Disclaimer:</strong> The software is provided "as is" without warranties of uninterrupted availability. Maximum aggregate liability shall not exceed the subscription fees paid by you in the preceding twelve (12) months.</li>
         </ul>
       </div>
@@ -538,7 +627,7 @@
         </p>
         <ul>
           <li>If LinkPulse does not fit your agency workflow within 14 calendar days of your initial purchase, request a full 100% refund via your Polar receipt / Customer Portal or via <a href="https://github.com/taroken88/linkpulse-site/issues" target="_blank" rel="noopener noreferrer">GitHub Support</a>—no hoops required.</li>
-          <li>You may cancel annual renewal at any time from Polar's Customer Portal; your license remains active through the end of the paid billing period, and the Free tier (100 links/page) remains usable forever.</li>
+          <li>You may cancel annual renewal at any time from Polar's Customer Portal; your license remains active through the end of the paid billing period, and the Free tier (100 links/page + watermarked local QA certificate) remains usable forever.</li>
         </ul>
       </div>
     </section>
@@ -546,7 +635,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <strong>LinkPulse Page Auditor</strong> · Zero-Telemetry Manifest V3 Chrome Extension &amp; WordPress Agency Suite ·
+      <strong>LinkPulse Page Auditor v1.1</strong> · Zero-Telemetry Deterministic Pre-Publish QA Harness &amp; WordPress Agency Suite ·
+      <a href="#prepublish-qa">Pre-Publish QA</a> ·
       <a href="#pricing">Pricing</a> ·
       <a href="#wordpress-companion">WordPress Companion</a> ·
       <a href="#privacy">Privacy Policy</a> ·
