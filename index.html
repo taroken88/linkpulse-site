@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LinkPulse Page Auditor — Local Chrome Link Inspector, Pricing &amp; Privacy Policy</title>
-  <meta name="description" content="Zero-telemetry broken-link, 404/410 &amp; redirect auditor in Chrome Side Panel, paired with LinkPulse Audit for WordPress. Pro Annual ($149/yr via Polar) &amp; Founding Agency Bundle ($199/yr).">
+  <meta name="description" content="Zero-telemetry broken-link, 404/410 &amp; redirect auditor in Chrome Side Panel, paired with LinkPulse Audit for WordPress. Pro ($149/yr, 3 sites + Chrome), Founding Agency ($199/yr, first 10 spots or until 2027-02-28), and Regular Agency ($299/yr) via Polar single-MoR.">
   <meta property="og:url" content="https://taroken88.github.io/linkpulse-site/">
   <style>
     :root {
@@ -38,7 +38,7 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -125,7 +125,7 @@
     }
 
     .lead {
-      max-width: 760px;
+      max-width: 780px;
       font-size: 18px;
       color: var(--muted);
       margin: 0 0 24px;
@@ -139,12 +139,14 @@
 
     .btn {
       display: inline-block;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 700;
+      text-align: center;
       text-decoration: none;
       border: 1px solid transparent;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -177,8 +179,18 @@
     }
 
     .section-sub {
-      margin: 0 0 24px;
+      margin: 0 0 20px;
       color: var(--muted);
+    }
+
+    .mor-banner {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      color: var(--text);
     }
 
     .grid-3 {
@@ -187,11 +199,17 @@
       gap: 18px;
     }
 
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
     }
@@ -220,14 +238,14 @@
     }
 
     .price {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
       line-height: 1.1;
       margin: 6px 0 4px;
     }
 
     .price span {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -248,7 +266,17 @@
 
     .feature-list li {
       margin-bottom: 8px;
-      font-size: 14.5px;
+      font-size: 14px;
+    }
+
+    .checkout-note {
+      margin: 16px 0 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 13.5px;
     }
 
     .companion-box {
@@ -343,7 +371,7 @@
       <span class="eyebrow">Manifest V3 Chrome Side Panel + WordPress Agency Suite</span>
       <h1>Instant Zero-Telemetry Broken-Link &amp; Redirect Auditing for B2B Agencies</h1>
       <p class="lead">
-        Inspect internal links, <code>404</code> / <code>410</code> rot, and <code>3xx</code> redirect chains directly inside Chrome's Side Panel with zero broad host permissions—and pair with <strong>LinkPulse Audit for WordPress</strong> for scheduled server-side external link monitoring.
+        Inspect internal links, <code>404</code> / <code>410</code> rot, and <code>3xx</code> redirect chains directly inside Chrome's Side Panel with zero broad host permissions—and pair with <strong>LinkPulse Audit for WordPress</strong> using one unified Polar license key across Chrome and WordPress.
       </p>
       <div class="cta-row">
         <a href="#pricing" class="btn btn-primary">View Pro ($149/yr) &amp; Founding Agency ($199/yr) Plans</a>
@@ -352,12 +380,15 @@
     </section>
 
     <section id="pricing">
-      <h2 class="section-title">Transparent Annual Pricing (Powered by Polar.sh)</h2>
+      <h2 class="section-title">Transparent Annual Pricing (Polar Single-MoR)</h2>
       <p class="section-sub">
-        Checkout, global VAT/GST compliance, tax invoicing, and instant license key delivery are handled by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), backed by a 14-day money-back guarantee.
+        Checkout, global VAT/GST compliance, tax invoicing, and instant license key delivery are handled solely by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), backed by a 14-day money-back guarantee.
       </p>
+      <div class="mor-banner">
+        <strong>One Polar License Key — Chrome + WordPress:</strong> Every paid plan issues a single Polar license key that activates across both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>) via Polar single-MoR validation (<code>api.polar.sh</code>).
+      </div>
 
-      <div class="grid-3">
+      <div class="grid-4">
         <article class="card">
           <span class="tier-badge">Free Forever</span>
           <h3>Chrome Side Panel Free</h3>
@@ -374,43 +405,59 @@
         </article>
 
         <article class="card">
-          <span class="tier-badge">Chrome Pro · Polar.sh</span>
+          <span class="tier-badge">Pro · 3 Sites + Chrome</span>
           <h3>Pro Annual</h3>
           <div class="price">$149 <span>/ year</span></div>
-          <p class="section-sub">For technical SEO consultants, QA engineers, and web maintainers.</p>
+          <p class="section-sub">3 WordPress sites + Chrome Extension on one Polar license key.</p>
           <ul class="feature-list">
-            <li><strong>Unlimited URLs per page</strong> (no 100-link cap)</li>
-            <li><strong>XML Sitemap (<code>&lt;loc&gt;</code>)</strong> batch link auditing</li>
-            <li><strong>1-Click Client-Ready CSV &amp; Structured JSON Exports</strong> (hardened against spreadsheet formula injection)</li>
-            <li>Instant license key email from Polar + 1-click Side Panel activation (<code>api.polar.sh</code>)</li>
-            <li>24-hour local verification cache + 7-day offline travel grace</li>
+            <li><strong>LinkPulse Audit for WordPress</strong> (up to <strong>3 sites</strong>) + <strong>LinkPulse Page Auditor</strong> Chrome Pro</li>
+            <li><strong>Unlimited URLs per page</strong> &amp; <strong>XML Sitemap (<code>&lt;loc&gt;</code>)</strong> batch link auditing</li>
+            <li><strong>1-Click Client-Ready CSV &amp; Structured JSON Exports</strong> (formula-injection hardened)</li>
+            <li>Scheduled server-side WP-Cron auditing (zero browser CORS limits)</li>
+            <li>One Polar single-MoR license key (<code>api.polar.sh</code>) with 24h local cache + 7-day offline grace</li>
           </ul>
-          <a href="https://polar.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Purchase Pro Annual ($149/yr via Polar)</a>
+          <a href="#pricing" class="btn btn-primary" data-polar-plan="pro">Purchase Pro ($149/yr via Polar)</a>
         </article>
 
         <article class="card card-featured">
-          <span class="tier-badge">First 30 Agencies · Save $100/yr</span>
+          <span class="tier-badge">First 10 Spots or Until 2027-02-28</span>
           <h3>Founding Agency Annual</h3>
           <div class="price"><span class="price-strike">$299</span>$199 <span>/ year</span></div>
-          <p class="section-sub">Complete WordPress Plugin + Chrome Pro Bundle (reg. $299/yr).</p>
+          <p class="section-sub">First 10 spots or until 2027-02-28 (then Regular Agency $299/yr).</p>
           <ul class="feature-list">
-            <li><strong>Includes LinkPulse Page Auditor Chrome Pro</strong> ($149/yr value)</li>
-            <li><strong>LinkPulse Audit for WordPress Agency</strong> (up to <strong>25 client sites</strong>)</li>
-            <li><strong>Full server-side external &amp; internal HTTP auditing</strong> via WP-Cron (zero browser CORS restrictions &amp; zero storefront slowdown)</li>
-            <li>Unlimited CSV, JSON &amp; <strong>White-Label Client HTML Audit Reports</strong></li>
+            <li><strong>LinkPulse Audit for WordPress</strong> (up to <strong>25 sites</strong>) + <strong>LinkPulse Page Auditor</strong> Chrome Pro</li>
+            <li><strong>Full White-Label</strong> client HTML audit reports + unlimited CSV/JSON exports</li>
+            <li><strong>Full server-side external &amp; internal HTTP auditing</strong> via WP-Cron (zero CORS restrictions &amp; zero storefront slowdown)</li>
             <li>Slack / Webhook alerts + 1-click Broken Link Checker migration</li>
+            <li>One Polar single-MoR license key across Chrome &amp; WordPress · Save $100/yr vs. Regular Agency</li>
           </ul>
-          <a href="https://polar.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Claim Founding Agency Bundle ($199/yr)</a>
+          <a href="#pricing" class="btn btn-primary" data-polar-plan="foundingAgency">Claim Founding Agency ($199/yr)</a>
+        </article>
+
+        <article class="card">
+          <span class="tier-badge">Regular Agency · 25 Sites</span>
+          <h3>Regular Agency Annual</h3>
+          <div class="price">$299 <span>/ year</span></div>
+          <p class="section-sub">Standard 25-site Agency rate after the first 10 Founding spots or after 2027-02-28.</p>
+          <ul class="feature-list">
+            <li><strong>LinkPulse Audit for WordPress</strong> (up to <strong>25 sites</strong>) + <strong>LinkPulse Page Auditor</strong> Chrome Pro</li>
+            <li><strong>Full White-Label</strong> client HTML audit reports + unlimited CSV/JSON exports</li>
+            <li><strong>Full server-side external &amp; internal HTTP auditing</strong> via WP-Cron (zero CORS restrictions &amp; zero storefront slowdown)</li>
+            <li>Slack / Webhook alerts + 1-click Broken Link Checker migration</li>
+            <li>One Polar single-MoR license key across Chrome &amp; WordPress (<code>api.polar.sh</code>)</li>
+          </ul>
+          <a href="#pricing" class="btn btn-secondary" data-polar-plan="agency">Purchase Regular Agency ($299/yr)</a>
         </article>
       </div>
+      <p id="polar-checkout-status" class="checkout-note" role="status" aria-live="polite" hidden></p>
     </section>
 
     <section id="wordpress-companion">
       <div class="companion-box">
-        <span class="eyebrow">Companion WordPress Plugin</span>
+        <span class="eyebrow">Unified Chrome + WordPress Suite</span>
         <h2 class="section-title">LinkPulse Audit for WordPress — Server-Side Site-Wide Monitoring</h2>
         <p class="section-sub">
-          Why agencies pair our Chrome Side Panel extension with our WordPress plugin for complete coverage without sacrificing browser security:
+          Activate both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>) with the same Polar single-MoR license key—combining zero-host-permission browser QA with full server-side monitoring:
         </p>
 
         <div class="split-grid">
@@ -423,13 +470,13 @@
           <div class="mini-panel">
             <h3>2. WordPress Companion (Full Server-Side Crawling)</h3>
             <p>
-              <strong>LinkPulse Audit for WordPress</strong> runs bounded background WP-Cron audits directly from your WordPress server—verifying every internal and external URL across all published posts with zero browser CORS limits, zero WooCommerce storefront overhead, and 1-click migration from legacy Broken Link Checker.
+              <strong>LinkPulse Audit for WordPress</strong> runs bounded background WP-Cron audits directly from your WordPress server—verifying every internal and external URL across all published posts (up to 3 sites on Pro, up to 25 sites on Agency) with zero browser CORS limits, zero WooCommerce storefront overhead, and 1-click migration from legacy Broken Link Checker.
             </p>
           </div>
         </div>
 
         <div class="cta-row" style="margin-top: 20px;">
-          <a href="#pricing" class="btn btn-primary">Get WP + Chrome Founding Agency Bundle ($199/yr)</a>
+          <a href="#pricing" class="btn btn-primary">Compare Pro ($149/yr) &amp; Agency ($199/$299/yr) Plans</a>
           <a href="https://github.com/taroken88/linkpulse-site/issues" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Contact Support &amp; Companion Access →</a>
         </div>
       </div>
@@ -438,7 +485,7 @@
     <section id="privacy">
       <div class="legal-card">
         <h2>Privacy Policy — LinkPulse Page Auditor</h2>
-        <p><strong>Effective Date:</strong> December 19, 2026 · <strong>Canonical URL:</strong> <a href="https://taroken88.github.io/linkpulse-site/#privacy">https://taroken88.github.io/linkpulse-site/#privacy</a></p>
+        <p><strong>Effective Date:</strong> December 20, 2026 · <strong>Canonical URL:</strong> <a href="https://taroken88.github.io/linkpulse-site/#privacy">https://taroken88.github.io/linkpulse-site/#privacy</a></p>
         <p>
           LinkPulse Page Auditor ("the Extension") is built with strict local-first privacy for B2B web agencies, technical SEO teams, developers, and site administrators.
         </p>
@@ -455,11 +502,11 @@
           <li>The Extension uses <code>chrome.storage.local</code> solely on your device to store your optional Pro / Agency Annual license activation status (with a 24-hour verification cache and 7-day offline grace window) so you do not need to re-enter your key on every session.</li>
         </ul>
 
-        <h3>3. Optional Pro License Verification &amp; Payments (Polar.sh Merchant of Record)</h3>
+        <h3>3. Optional Paid License Verification &amp; Payments (Polar Single-MoR)</h3>
         <ul>
           <li>Free tier features run indefinitely without registration or network requests to LinkPulse or payment servers.</li>
-          <li>If you purchase an optional Pro Annual ($149/yr) or Founding Agency Annual ($199/yr, regular $299/yr) plan, checkout, billing, and global tax compliance are processed directly by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), subject to Polar's Buyer Terms and Privacy Policy.</li>
-          <li>When you click <strong>Activate</strong> or <strong>Verify &amp; Save License</strong>, the Extension sends only your license key string and our Polar organization identifier over HTTPS to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. Zero visited URLs, domains, or link audit results are ever included in license validation requests.</li>
+          <li>If you purchase an optional Pro Annual ($149/yr, 3 WordPress sites + Chrome), Founding Agency Annual ($199/yr — First 10 spots or until 2027-02-28, then Regular Agency $299/yr), or Regular Agency Annual ($299/yr, 25 WordPress sites + Chrome + White-label) plan, checkout, billing, and global tax compliance are processed solely by our Merchant of Record, <strong>Polar</strong> (<code>polar.sh</code>), subject to Polar's Buyer Terms and Privacy Policy.</li>
+          <li>One Polar license key activates across both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>). When you click <strong>Activate</strong> or <strong>Verify &amp; Save License</strong>, only your license key string and our public Polar organization identifier are sent over HTTPS to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. Zero visited URLs, domains, or link audit results are ever included in license validation requests.</li>
         </ul>
 
         <h3>4. Chrome Web Store User Data Policy &amp; Limited Use Compliance</h3>
@@ -475,10 +522,10 @@
 
       <div id="terms" class="legal-card">
         <h2>Terms of Use</h2>
-        <p><strong>Effective Date:</strong> December 19, 2026</p>
+        <p><strong>Effective Date:</strong> December 20, 2026</p>
         <ul>
-          <li><strong>License Grant:</strong> The Free tier is licensed for perpetual local browser use at no charge. A valid Pro Annual ($149/yr) license grants commercial single-seat access to unlimited link/sitemap scanning and CSV/JSON client exports. A valid Founding Agency Annual ($199/yr first 30 agencies, regular $299/yr) bundle grants commercial agency use across up to 25 WordPress sites plus Chrome Pro access.</li>
-          <li><strong>Merchant of Record:</strong> Paid Chrome Pro and Agency bundle orders are fulfilled by <strong>Polar</strong> (<code>polar.sh</code>) or <strong>Freemius</strong> (for standalone WordPress plugin checkout) acting as Merchant of Record.</li>
+          <li><strong>License Grant:</strong> The Free tier is licensed for perpetual local browser use at no charge. A valid Pro Annual ($149/yr) license grants commercial use across up to 3 WordPress sites (<strong>LinkPulse Audit</strong>) plus the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) with unlimited link/sitemap scanning and CSV/JSON client exports. A valid Founding Agency Annual ($199/yr — First 10 spots or until 2027-02-28, then Regular Agency $299/yr) or Regular Agency Annual ($299/yr) license grants commercial agency use across up to 25 WordPress sites (<strong>LinkPulse Audit</strong>), Chrome Pro (<strong>LinkPulse Page Auditor</strong>), and white-label reporting.</li>
+          <li><strong>Single Merchant of Record:</strong> All paid Pro, Founding Agency, and Regular Agency orders are fulfilled solely by <strong>Polar</strong> (<code>polar.sh</code>) acting as single Merchant of Record, issuing one license key that activates both the Chrome Extension (<strong>LinkPulse Page Auditor</strong>) and the WordPress Plugin (<strong>LinkPulse Audit</strong>) via Polar single-MoR validation.</li>
           <li><strong>Acceptable Use:</strong> You agree to audit only web properties you own, manage, or are authorized to inspect. The Extension enforces a hard concurrency ceiling of 4 requests with a 5-second timeout to respect target servers.</li>
           <li><strong>Disclaimer:</strong> The software is provided "as is" without warranties of uninterrupted availability. Maximum aggregate liability shall not exceed the subscription fees paid by you in the preceding twelve (12) months.</li>
         </ul>
@@ -487,7 +534,7 @@
       <div id="refunds" class="legal-card">
         <h2>14-Day Refund Policy</h2>
         <p>
-          Every initial annual purchase of <strong>LinkPulse Pro Annual ($149/yr)</strong> or <strong>Founding Agency Annual ($199/yr / $299/yr)</strong> is covered by a straightforward <strong>14-Day Money-Back Guarantee</strong>.
+          Every initial annual purchase of <strong>LinkPulse Pro Annual ($149/yr)</strong>, <strong>Founding Agency Annual ($199/yr — First 10 spots or until 2027-02-28)</strong>, or <strong>Regular Agency Annual ($299/yr)</strong> is covered by a straightforward <strong>14-Day Money-Back Guarantee</strong>.
         </p>
         <ul>
           <li>If LinkPulse does not fit your agency workflow within 14 calendar days of your initial purchase, request a full 100% refund via your Polar receipt / Customer Portal or via <a href="https://github.com/taroken88/linkpulse-site/issues" target="_blank" rel="noopener noreferrer">GitHub Support</a>—no hoops required.</li>
@@ -507,5 +554,63 @@
       <a href="#refunds">14-Day Refund Policy</a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /**
+       * Polar Single-MoR Checkout URL Configuration (Production Replacement Points)
+       * Replace the three placeholder values below with your live Polar.sh Checkout Links
+       * (for example, "https://buy.polar.sh/polar_cl_...") before publishing to production.
+       * ZERO secrets or API keys belong in this file — Polar Checkout Links are public URLs.
+       * One Polar license key activates both LinkPulse Page Auditor (Chrome) and LinkPulse Audit (WordPress).
+       */
+      var POLAR_CHECKOUT_URLS = Object.freeze({
+        pro: "REPLACE_WITH_POLAR_PRO_CHECKOUT_URL",
+        foundingAgency: "REPLACE_WITH_POLAR_FOUNDING_AGENCY_CHECKOUT_URL",
+        agency: "REPLACE_WITH_POLAR_AGENCY_CHECKOUT_URL"
+      });
+
+      var PLAN_LABELS = Object.freeze({
+        pro: "Pro Annual ($149/yr · 3 sites + Chrome)",
+        foundingAgency: "Founding Agency Annual ($199/yr · First 10 spots or until 2027-02-28)",
+        agency: "Regular Agency Annual ($299/yr · 25 sites + Chrome + White-label)"
+      });
+
+      var statusEl = document.getElementById("polar-checkout-status");
+      var checkoutLinks = document.querySelectorAll("a[data-polar-plan]");
+
+      checkoutLinks.forEach(function (link) {
+        var plan = link.getAttribute("data-polar-plan");
+        var checkoutUrl = POLAR_CHECKOUT_URLS[plan];
+        var isConfigured =
+          typeof checkoutUrl === "string" &&
+          /^https:\/\/[^\s]+$/i.test(checkoutUrl) &&
+          checkoutUrl.indexOf("REPLACE_WITH_POLAR_") === -1;
+
+        if (isConfigured) {
+          link.setAttribute("href", checkoutUrl);
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener noreferrer");
+          link.removeAttribute("aria-disabled");
+          return;
+        }
+
+        link.setAttribute("data-polar-placeholder", checkoutUrl || "");
+        link.setAttribute("aria-disabled", "true");
+        link.setAttribute("title", "Production Polar Checkout URL not yet configured");
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          if (statusEl) {
+            statusEl.textContent =
+              (PLAN_LABELS[plan] || "Selected plan") +
+              " checkout is pending its production Polar Checkout Link. Please check back shortly or contact GitHub Support.";
+            statusEl.hidden = false;
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
